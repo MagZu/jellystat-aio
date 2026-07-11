@@ -26,12 +26,15 @@ instead — so the same image also works as a plain Jellystat container.
 
 ## Unraid installation
 
-1. In Unraid, go to **Docker → Add Container**, click **Template** dropdown —
-   or easier: add this repo's template URL.
-   - Docker tab → scroll down → **Template Repositories** → add
-     `https://github.com/MagZu/jellystat-aio` → Save. The template
-     **Jellystat-AIO** then shows up under "User templates" when adding a
-     container.
+1. Copy the template XML to your flash drive (run in the Unraid web terminal):
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/MagZu/jellystat-aio/main/templates/jellystat-aio.xml \
+     -o /boot/config/plugins/dockerMan/templates-user/my-Jellystat-AIO.xml
+   ```
+
+   Then go to **Docker → Add Container** and pick **Jellystat-AIO** from the
+   *Select a template* dropdown (under User templates).
 2. Defaults are fine: WebUI on port `3000`, data in
    `/mnt/user/appdata/jellystat-aio/postgresql`. You can leave
    `POSTGRES_PASSWORD` and `JWT_SECRET` empty — they're generated on first
